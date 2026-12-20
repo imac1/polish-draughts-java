@@ -1,10 +1,22 @@
-import java.util.Arrays;
 import java.util.Scanner;
 
 
 public class Board {
     Scanner userInput = new Scanner(System.in);
     Pawn[][] fields;
+
+
+    public Coordinates getCoordinates(){
+        System.out.println("Enter letter ");
+        char input = userInput.next().charAt(0);
+        int x = Character.toUpperCase(input) - 'A';
+
+        System.out.println("Enter number:");
+        int y = userInput.nextInt() - 1;
+
+        return new Coordinates(x,y);
+
+    }
 
 
     public void displayBoard() {
@@ -43,11 +55,11 @@ public class Board {
                 if ((row + col) % 2 == 1) {
 
                     if (row < 4) {
-                        fields[row][col] = new Pawn(Color.BLACK);
+                        fields[row][col] = new Pawn(Color.BLACK, new Coordinates(col, row));
                     }
 
                     if (row >= n - 4) {
-                        fields[row][col] = new Pawn(Color.WHITE);
+                        fields[row][col] = new Pawn(Color.WHITE, new Coordinates(col, row));
                     }
                 }
             }
