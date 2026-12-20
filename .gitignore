@@ -1,0 +1,17 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Java build output
+out/
+build/
+target/
+*.class
+
+# Local files
+.DS_Store
+*.log
+.env
+.env.*
